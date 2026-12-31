@@ -1,22 +1,14 @@
 {
   "name": "Onboarding Assistant",
-  "description": "Reduce ramp-up time for new team members and customers. This retrieval-augmented Q&A system indexes your internal docs, FAQs and SOPs so users can ask plain-language questions and get accurate answers instantly.",
+  "description": "Archived 2025 prototype. The prototype indexes Markdown documents, retrieves relevant passages with FAISS and supplies them to a model to draft an answer. The included checks cover documentation and configuration. The archive provides no measured FAQ resolution rate, onboarding time or support hours saved.",
   "usage": [
-    "Clone this repository and install dependencies.",
-    "Place your documents into the `knowledge_base` folder.",
-    "Run the indexing script to build the vector store.",
-    "Start the assistant CLI or web server.",
-    "Ask questions and get immediate answers."
+    "Read the indexing code and question flow. Both use external model services. Use only approved, non-sensitive example text. The tests check the knowledge folder and configuration."
   ],
   "architecture": [
-    "Document ingestion and embedding into a FAISS vector store.",
-    "Retrieval of relevant chunks based on user queries.",
-    "ChatGPT uses the retrieved context to craft precise answers.",
-    "Configurable knowledge base: add or remove documents as needed.",
-    "Operator-friendly CLI and web interface."
+    "Document retrieval and AI-assisted Q&A"
   ],
-  "inputs": "Project-specific inputs (see usage)",
-  "outputs": "Project-specific outputs (see usage)",
+  "inputs": "Example Markdown documents and a question",
+  "outputs": "Retrieved passages and a draft response",
   "tags": [
     "onboarding",
     "assistant"

@@ -1,10 +1,12 @@
-# Operator Guide – Onboarding Assistant
+# Historical setup | Onboarding Assistant
+
+> Archived example. Some settings documented here were proposals. Check [the app](app.py) and [indexer](index_embeddings.py) for the values they use. Use fictional inputs only. External model calls can send text off-device and incur charges.
 
 This guide explains how to configure, run, and extend the **Onboarding Assistant**, a retrieval‑augmented question‑answering tool that helps new team members or clients get up to speed quickly.
 
 ## 🧰 Setup
 
-1. **Prepare your knowledge base.**  Add Markdown files into the `knowledge_base/` directory.  Each file represents a source of knowledge—handbooks, FAQs, engineering principles, SOPs, and even your personal philosophy.
+1. **Prepare your knowledge base.**  Add fictional Markdown files into the `knowledge_base/` directory.  Each file represents a source of knowledge—handbooks, FAQs, engineering principles, SOPs, and even your personal philosophy.
 2. **Install dependencies.**  From `onboarding_assistant/` run:
 
    ```bash
@@ -14,10 +16,10 @@ This guide explains how to configure, run, and extend the **Onboarding Assistant
 3. **Set your API key.**  Define the `OPENAI_API_KEY` environment variable in your shell or your deployment secrets.  For example, on Linux/macOS:
 
    ```bash
-   export OPENAI_API_KEY=sk-...
+   export OPENAI_API_KEY=
    ```
 
-4. **Review configuration.**  Open `config.yaml` and adjust the model, temperature, token limits, number of retrieved chunks (`top_k`), and the embedding model.  Do not include your API key here.
+4. **Review configuration.** Compare `config.yaml` with the settings in `app.py` and `index_embeddings.py`. Editing YAML alone may have no effect. Keep credentials out of the files.
 5. **Index the documents.**  Run:
 
    ```bash
@@ -45,7 +47,7 @@ This guide explains how to configure, run, and extend the **Onboarding Assistant
 | `top_k` | Number of top‑ranked chunks from the FAISS index to include in the prompt. |
 | `embed_model` | The model used to create vector embeddings. |
 
-Changing these parameters allows you to balance response quality, cost, and latency.  If you switch to a different embedding model, rebuild the index by rerunning `index_embeddings.py`.
+Check the model settings in both scripts before relying on the configuration file.  If you switch to a different embedding model, rebuild the index by rerunning `index_embeddings.py`.
 
 ## ▶️ How to Run & Test
 
@@ -53,7 +55,7 @@ Changing these parameters allows you to balance response quality, cost, and late
 - **Run Unit Tests:** Execute:
 
   ```bash
-  python -m unittest discover tests
+  python -m pytest tests
   ```
 
   The tests verify that your knowledge base contains at least one file and that `config.yaml` is valid.
